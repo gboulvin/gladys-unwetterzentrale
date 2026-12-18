@@ -3,79 +3,139 @@
   "type": "device",
   "name": "Unwetterzentrale",
   "description": {
-    "en": "Alertes météo",
-    "fr": "Intégration Unwetterzentrale pour Gladys Assistant.",
-    "de": "Unwetterzentrale-Integration für Gladys Assistant.",
-    "es": "Integración de Unwetterzentrale para Gladys Assistant."
+    "en": "Official severe weather warnings for your region (DWD)",
+    "fr": "Alertes météo officielles pour votre région (DWD)",
+    "de": "Amtliche Unwetterwarnungen für Ihre Region (DWD)",
+    "es": "Alertas meteorológicas oficiales de su región (DWD)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-unwetterzentrale:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-unwetterzentrale/main/cover.png",
   "categories": ["environment"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Warnings come from the public Deutscher Wetterdienst (DWD) feed: no account, no API key. Enter the region to watch.",
+        "fr": "Les alertes viennent du flux public du Deutscher Wetterdienst (DWD) : pas de compte ni de clé d'API. Indiquez la région à surveiller.",
+        "de": "Die Warnungen stammen aus dem öffentlichen Feed des Deutschen Wetterdienstes (DWD): kein Konto, kein API-Schlüssel. Geben Sie die Region an.",
+        "es": "Las alertas provienen del feed público del Deutscher Wetterdienst (DWD): sin cuenta ni clave de API. Indique la región a vigilar."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnungen_gemeinden_node.html",
+          "label": {
+            "en": "DWD warnings",
+            "fr": "Alertes DWD",
+            "de": "DWD-Warnungen",
+            "es": "Alertas del DWD"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "region",
+      "type": "string",
+      "label": {
+        "en": "Region",
+        "fr": "Région",
+        "de": "Region",
+        "es": "Región"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Part of the name of a district, city or state, as the DWD writes it (e.g. Berlin, Kreis Konstanz, Bayern).",
+        "fr": "Partie du nom d'un arrondissement, d'une ville ou d'un Land, comme l'écrit le DWD (ex. Berlin, Kreis Konstanz, Bayern).",
+        "de": "Teil des Namens eines Kreises, einer Stadt oder eines Landes, wie ihn der DWD schreibt (z. B. Berlin, Kreis Konstanz, Bayern).",
+        "es": "Parte del nombre de un distrito, ciudad o estado, tal como lo escribe el DWD (p. ej. Berlin, Kreis Konstanz, Bayern)."
+      },
+      "placeholder": {
+        "en": "e.g. Berlin",
+        "fr": "ex. Berlin",
+        "de": "z. B. Berlin",
+        "es": "p. ej. Berlin"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": "Berlin"
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "min_level",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Minimum level",
+        "fr": "Niveau minimum",
+        "de": "Mindeststufe",
+        "es": "Nivel mínimo"
+      },
+      "description": {
+        "en": "Warnings below this level are ignored.",
+        "fr": "Les alertes sous ce niveau sont ignorées.",
+        "de": "Warnungen unterhalb dieser Stufe werden ignoriert.",
+        "es": "Las alertas por debajo de este nivel se ignoran."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "1",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "1",
+          "label": {
+            "en": "1 - Minor",
+            "fr": "1 - Mineur",
+            "de": "1 - Gering",
+            "es": "1 - Menor"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2 - Moderate",
+            "fr": "2 - Modéré",
+            "de": "2 - Markant",
+            "es": "2 - Moderado"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3 - Severe",
+            "fr": "3 - Sévère",
+            "de": "3 - Unwetter",
+            "es": "3 - Severo"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4 - Extreme",
+            "fr": "4 - Extrême",
+            "de": "4 - Extremes Unwetter",
+            "es": "4 - Extremo"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the warnings are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des alertes, en secondes (une minute minimum).",
+        "de": "Wie oft die Warnungen gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las alertas, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +145,203 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "check_alerts",
+      "label": {
+        "en": "Check the warnings now",
+        "fr": "Vérifier les alertes maintenant",
+        "de": "Warnungen jetzt prüfen",
+        "es": "Comprobar las alertas ahora"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_alert",
+      "label": {
+        "en": "New weather warning",
+        "fr": "Nouvelle alerte météo",
+        "de": "Neue Wetterwarnung",
+        "es": "Nueva alerta meteorológica"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new warning was issued for the watched region.",
+        "fr": "Une nouvelle alerte a été émise pour la région surveillée.",
+        "de": "Für die überwachte Region wurde eine neue Warnung ausgegeben.",
+        "es": "Se emitió una nueva alerta para la región vigilada."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "severity",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Severity",
+            "fr": "Gravité",
+            "de": "Schweregrad",
+            "es": "Gravedad"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "minor",
+              "label": {
+                "en": "Minor",
+                "fr": "Mineure",
+                "de": "Gering",
+                "es": "Menor"
+              }
+            },
+            {
+              "value": "moderate",
+              "label": {
+                "en": "Moderate",
+                "fr": "Modérée",
+                "de": "Markant",
+                "es": "Moderada"
+              }
+            },
+            {
+              "value": "severe",
+              "label": {
+                "en": "Severe",
+                "fr": "Sévère",
+                "de": "Unwetter",
+                "es": "Severa"
+              }
+            },
+            {
+              "value": "extreme",
+              "label": {
+                "en": "Extreme",
+                "fr": "Extrême",
+                "de": "Extremes Unwetter",
+                "es": "Extrema"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "severity",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Severity",
+            "fr": "Gravité",
+            "de": "Schweregrad",
+            "es": "Gravedad"
+          }
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (1-4)",
+            "fr": "Niveau (1-4)",
+            "de": "Stufe (1-4)",
+            "es": "Nivel (1-4)"
+          }
+        },
+        {
+          "key": "event",
+          "type": "string",
+          "label": {
+            "en": "Event",
+            "fr": "Phénomène",
+            "de": "Ereignis",
+            "es": "Fenómeno"
+          }
+        },
+        {
+          "key": "region",
+          "type": "string",
+          "label": {
+            "en": "Region",
+            "fr": "Région",
+            "de": "Region",
+            "es": "Región"
+          }
+        },
+        {
+          "key": "headline",
+          "type": "string",
+          "label": {
+            "en": "Headline",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_alerts",
+      "label": {
+        "en": "Check the weather warnings",
+        "fr": "Vérifier les alertes météo",
+        "de": "Wetterwarnungen prüfen",
+        "es": "Comprobar las alertas meteorológicas"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the DWD feed now and return the warnings of the region.",
+        "fr": "Lit le flux DWD maintenant et renvoie les alertes de la région.",
+        "de": "Liest den DWD-Feed jetzt und liefert die Warnungen der Region.",
+        "es": "Lee el feed del DWD ahora y devuelve las alertas de la región."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Number of warnings",
+            "fr": "Nombre d'alertes",
+            "de": "Anzahl Warnungen",
+            "es": "Número de alertas"
+          }
+        },
+        {
+          "key": "max_level",
+          "type": "number",
+          "label": {
+            "en": "Highest level (0-4)",
+            "fr": "Niveau max (0-4)",
+            "de": "Höchste Stufe (0-4)",
+            "es": "Nivel máximo (0-4)"
+          }
+        },
+        {
+          "key": "headline",
+          "type": "string",
+          "label": {
+            "en": "Main warning",
+            "fr": "Alerte principale",
+            "de": "Hauptwarnung",
+            "es": "Alerta principal"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "alerts_overview",
+      "label": {
+        "en": "Weather warnings",
+        "fr": "Alertes météo",
+        "de": "Wetterwarnungen",
+        "es": "Alertas meteorológicas"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Highest level and current warnings for the region, with a refresh button.",
+        "fr": "Niveau max et alertes en cours de la région, avec un bouton d'actualisation.",
+        "de": "Höchste Stufe und aktuelle Warnungen der Region, mit Aktualisieren-Knopf.",
+        "es": "Nivel máximo y alertas actuales de la región, con botón de actualización."
+      },
+      "icon": "alert-triangle",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["DE"]
 }

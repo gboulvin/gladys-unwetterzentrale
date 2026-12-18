@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Unwetterzentrale integration, created from the Gladys JavaScript template.
+- First version of the Unwetterzentrale integration: official weather warnings of a region, read from the public DWD feed (Germany, cloud).
+- "Weather alerts" device: highest warning level and headline of the main warning.
+- Scene trigger "New weather warning", scene action "Check the weather warnings" and dashboard widget "Weather warnings".
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The demonstration devices, Open-Meteo weather code and example scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-unwetterzentrale/commits/main
