@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+
 ### Added
 
 - First version of the Unwetterzentrale integration: official weather warnings of a region, read from the public DWD feed (Germany, cloud).
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, Open-Meteo weather code and example scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-unwetterzentrale/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-unwetterzentrale/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-unwetterzentrale/releases/tag/v1.1.0
