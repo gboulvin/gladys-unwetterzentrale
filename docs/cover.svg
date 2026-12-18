@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3a6b"/>
+      <stop offset="1" stop-color="#0d1f3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#sky)"/>
+  <g fill="#e8eef7">
+    <circle cx="300" cy="190" r="62"/>
+    <circle cx="372" cy="160" r="82"/>
+    <circle cx="452" cy="186" r="66"/>
+    <rect x="262" y="190" width="258" height="58" rx="29"/>
+  </g>
+  <polygon points="392,236 340,330 382,330 358,404 440,298 396,298 424,236" fill="#ffc400"/>
+  <g stroke="#6fb3ff" stroke-width="6" stroke-linecap="round">
+    <line x1="290" y1="278" x2="274" y2="312"/>
+    <line x1="480" y1="278" x2="464" y2="312"/>
+    <line x1="510" y1="268" x2="494" y2="302"/>
+  </g>
+  <text x="400" y="470" font-family="DejaVu Sans, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff" text-anchor="middle">Unwetterzentrale</text>
+  <text x="400" y="506" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" fill="#9fc3f0" text-anchor="middle">Weather warnings · DWD</text>
+</svg>
